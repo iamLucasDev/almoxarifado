@@ -7,7 +7,7 @@ export function Tabelas(){
 
     const { dadosDeposito,dadosMaterial,dadosMovi,    
             isLoadingDeposito,isLoadingMaterial,isLoadingMovi,
-            errorDeposito,errorMaterial,errorMovi } =  useGet();
+            errorDeposito,errorMaterial,errorMovi, Atualizar} =  useGet();
             
         return (
             <>
@@ -21,6 +21,8 @@ export function Tabelas(){
                             <h3>Não foi possível carregar os depósitos.</h3>
                             <p>Verifique sua conexão com o servidor e tente novamente.</p>
                             <p className="erroRequisicao">Erro na requisição</p>
+                            {errorDeposito && <button type="submit" className="btn" onClick={Atualizar}>Atualizar</button> }
+         
                      </div>
                     )}
                 
@@ -57,6 +59,7 @@ export function Tabelas(){
                             <h3>Não foi possível carregar os materiais.</h3>
                             <p>Verifique sua conexão com o servidor e tente novamente.</p>
                             <p className="erroRequisicao">Erro na requisição</p>
+                            {errorMaterial && <button type="submit" className="btn" onClick={Atualizar}>Atualizar</button> }
                      </div>
                     )}
 
@@ -97,6 +100,7 @@ export function Tabelas(){
                             <h3>Não foi possível carregar as movimentações.</h3>
                             <p>Verifique sua conexão com o servidor e tente novamente.</p>
                             <p className="erroRequisicao">Erro na requisição</p>
+                            {errorMovi && <button type="submit" className="btn" onClick={Atualizar}>Atualizar</button> }
                      </div>
                     )}
 

@@ -16,7 +16,8 @@ export function useGet(){
     const {
      data: dadosDeposito,
      isLoading : isLoadingDeposito,
-     error:  errorDeposito
+     error:  errorDeposito,
+     refetch : refetchDeposito
     } = useQuery({
      queryKey: queryKeys.estoque,
      queryFn: DadosEstoque
@@ -26,7 +27,8 @@ export function useGet(){
     const {
       data: dadosMaterial,
       isLoading:  isLoadingMaterial,
-      error: errorMaterial
+      error: errorMaterial,
+       refetch : refetchMaterial
      } = useQuery({
       queryKey: queryKeys.materiais,
       queryFn: DadosMaterial
@@ -35,12 +37,19 @@ export function useGet(){
     const {
       data: dadosMovi,
       isLoading:  isLoadingMovi,
-      error:  errorMovi
+      error:  errorMovi,
+      refetch : refetchMovi
      } = useQuery({
       queryKey: queryKeys.movimentacoes,
       queryFn: DadosMovimentacao
      });
 
+
+     function Atualizar(){
+      refetchDeposito()
+      refetchMaterial()
+      refetchMovi()
+     }
 
    
       return {
@@ -55,7 +64,9 @@ export function useGet(){
 
         errorDeposito,
         errorMaterial,
-        errorMovi
+        errorMovi,
+
+        Atualizar
     };
     
 }

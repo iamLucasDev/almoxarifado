@@ -1,10 +1,12 @@
 import {usePost} from '../../hooks/usePost'
+import { useGet } from '../../hooks/UseGet';
 import '../Formulario/form.css'
 
 
 export function FormularioPost() {
 
 const {setMaterial,material,setDeposito,deposito,setQtd,qtd,setTipo,tipo,setdate,date,mutation,objApi} = usePost();
+const {isLoadingDeposito,isLoadingMaterial,isLoadingMovi,errorDeposito,errorMaterial,errorMovi} = useGet();
 
 function Enviar(e){
     e.preventDefault();
@@ -47,8 +49,15 @@ function Enviar(e){
           <label>Data e hora da Movimentação</label>
           <input type='datetime-local'
             name="dataHora" id="dataHora" value={date} onChange={(evento) => setdate(evento.target.value)} />
+         
+          {isLoadingDeposito && isLoadingMaterial && isLoadingMovi &&  <button type="submit" className="btn-aguarde" disabled>Aguarde...</button>}
+          
+          {!isLoadingDeposito && !errorDeposito  && !isLoadingMaterial &&  !errorMaterial && !isLoadingMovi && !errorMovi &&  <button type="submit" className="btn">Registrar</button>}
 
-          <button type="submit" className="btn">Registrar</button>
+          {errorDeposito  &&  errorMaterial && errorMovi &&  <button type="submit" className="btn-erro" disabled>Cadastro indisponível</button>}
+
+
+        
 
         </fieldset>
 

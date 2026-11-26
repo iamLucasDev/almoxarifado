@@ -152,6 +152,22 @@ Além dos endpoints REST, foi desenvolvido um teste utilizando a classe `Socket`
 
 ![Teste de Socket Java](evidencias/teste-socket.png.png)
 
+
+### Tratamento de erros e carregamento
+
+O projeto conta com tratamento de estados de carregamento e erro nas requisições à API, utilizando TanStack Query.
+
+- Botão de cadastro desabilitado enquanto os dados necessários estão sendo carregados.
+- Feedback visual quando ocorre uma falha na requisição.
+- Opção de tentar novamente o carregamento dos dados utilizando `refetch`.
+- Recuperação individual das consultas, sem precisar atualizar a página inteira.
+
+**Exemplo de erro na requisição e Refetch:**
+
+![Erro ao carregar dados](./docs/refetch..png)
+
+
+
 ## Aprendizados
 
 - Durante o desenvolvimento, foram praticados conceitos de:
