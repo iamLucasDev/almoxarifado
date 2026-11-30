@@ -56,9 +56,6 @@ function Enviar(e){
 
           {errorDeposito  &&  errorMaterial && errorMovi &&  <button type="submit" className="btn-erro" disabled>Cadastro indisponível</button>}
 
-
-        
-
         </fieldset>
 
       </form>
