@@ -1,16 +1,17 @@
 import {usePost} from '../../hooks/usePost'
-import { useGet } from '../../hooks/UseGet';
-import '../Formulario/form.css'
+import { useGet } from '../../hooks/useGet';
+import './form.css'
 
 
-export function FormularioPost() {
+export function PostForm() {
 
-const {setMaterial,material,setDeposito,deposito,setQtd,qtd,setTipo,tipo,setdate,date,mutation,objApi} = usePost();
-const {isLoadingDeposito,isLoadingMaterial,isLoadingMovi,errorDeposito,errorMaterial,errorMovi} = useGet();
+const {setMaterial,material,setDeposito,deposito,setQtd,qtd,setTipo,tipo,setdate,date,mutation} = usePost();
+
+const { isLoadingDeposit,isLoadingMaterials, isLoadingMovement, errorDeposit,errorMaterials, errorMovement} = useGet();
 
 function Enviar(e){
     e.preventDefault();
-    mutation.mutate(objApi)
+    mutation.mutate()
 }
   
   return (
@@ -50,11 +51,11 @@ function Enviar(e){
           <input type='datetime-local'
             name="dataHora" id="dataHora" value={date} onChange={(evento) => setdate(evento.target.value)} />
          
-          {isLoadingDeposito && isLoadingMaterial && isLoadingMovi &&  <button type="submit" className="btn-aguarde" disabled>Aguarde...</button>}
+          {isLoadingDeposit && isLoadingMaterials && isLoadingMovement &&  <button type="submit" className="btn-aguarde" disabled>Aguarde...</button>}
           
-          {!isLoadingDeposito && !errorDeposito  && !isLoadingMaterial &&  !errorMaterial && !isLoadingMovi && !errorMovi &&  <button type="submit" className="btn">Registrar</button>}
+          {!errorDeposit &&  !errorMaterials && !errorMovement && !isLoadingDeposit && <button type="submit" className="btn">Registrar</button>}
 
-          {errorDeposito  &&  errorMaterial && errorMovi &&  <button type="submit" className="btn-erro" disabled>Cadastro indisponível</button>}
+          {errorDeposit  &&  errorMaterials && errorMovement &&  <button type="submit" className="btn-erro" disabled>Cadastro indisponível</button>}
 
         </fieldset>
 

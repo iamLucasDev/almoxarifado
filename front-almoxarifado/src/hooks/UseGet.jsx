@@ -1,72 +1,72 @@
-import { DadosEstoque } from '../Apis/DepositoApi'
-import { DadosMaterial } from '../Apis/MaterialApi'
-import { DadosMovimentacao } from '../Apis/MovimentacaoApi'
+import { getDeposit } from '../Apis/DepositApi'
+import {getMaterials } from '../Apis/MaterialApi'
+import { getMovements } from '../Apis/MovementApi'
 import {useQuery} from '@tanstack/react-query'
 
 
    const queryKeys = {
-     materiais: ["materiais"],
-     estoque: ["estoque"],
-     movimentacoes: ["movimentacoes"]
+     materials: ["materials"],
+     deposit: ["deposit"],
+     movements: ["movements"]
    };
 
 
 export function useGet(){
 
     const {
-     data: dadosDeposito,
-     isLoading : isLoadingDeposito,
-     error:  errorDeposito,
-     refetch : refetchDeposito
+     data: Deposit,
+     isLoading : isLoadingDeposit,
+     error:  errorDeposit,
+     refetch : refetchDeposit
     } = useQuery({
-     queryKey: queryKeys.estoque,
-     queryFn: DadosEstoque
+     queryKey: queryKeys.deposit,
+     queryFn: getDeposit
     });
 
 
     const {
-      data: dadosMaterial,
-      isLoading:  isLoadingMaterial,
-      error: errorMaterial,
-       refetch : refetchMaterial
+      data: Materials,
+      isLoading:  isLoadingMaterials,
+      error: errorMaterials,
+       refetch : refetchMaterials
      } = useQuery({
-      queryKey: queryKeys.materiais,
-      queryFn: DadosMaterial
+      queryKey: queryKeys.materials,
+      queryFn: getMaterials
      });
     
     const {
-      data: dadosMovi,
-      isLoading:  isLoadingMovi,
-      error:  errorMovi,
-      refetch : refetchMovi
+      data: Movement,
+      isLoading: isLoadingMovement,
+      error:  errorMovement,
+      refetch : refetchMovement
      } = useQuery({
-      queryKey: queryKeys.movimentacoes,
-      queryFn: DadosMovimentacao
+      queryKey: queryKeys.movements,
+      queryFn: getMovements
      });
 
 
-     function Atualizar(){
-      refetchDeposito()
-      refetchMaterial()
-      refetchMovi()
-     }
+  
 
    
       return {
 
-        dadosDeposito: dadosDeposito ?? [],
-        dadosMaterial: dadosMaterial ?? [],
-        dadosMovi: dadosMovi ?? [],
+        Deposit: Deposit ?? [],
+        Materials: Materials ?? [],
+        Movement: Movement ?? [],
 
-        isLoadingDeposito,
-        isLoadingMaterial,
-        isLoadingMovi,
+        isLoadingDeposit,
+        isLoadingMaterials,
+        isLoadingMovement,
 
-        errorDeposito,
-        errorMaterial,
-        errorMovi,
+        errorDeposit,
+        errorMaterials,
+        errorMovement,
 
-        Atualizar
+        refetchDeposit,
+        refetchMaterials,
+        refetchMovement
+
+        
     };
     
 }

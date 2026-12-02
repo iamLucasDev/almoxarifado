@@ -1,6 +1,6 @@
 
 import './App.css'
-import {Tabelas} from './componentes/Tabelas'
+import {Tables} from './componentes/Tables'
 
 function App() {
   return (
@@ -11,7 +11,7 @@ function App() {
 
       <div className="Container">
 
-        <Tabelas />
+        <Tables/>
       </div>
     </main>
   )

@@ -32,7 +32,7 @@ export function usePost(){
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(dados)
+        body: JSON.stringify(objApi)
       }
     );
 

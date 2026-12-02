@@ -37,23 +37,26 @@ tr:hover {
 }
 
 
-.erroTable{
+.errorTable{
   display: flex;
   justify-content: center;
   flex-direction: column;
   align-items: center;
   padding: 3px;
   border-radius: 2px;
-  border: 2px solid #cccc;
+  border: 2px solid red;
+  box-shadow: 1px 1px 1px 2px rgba(0, 0, 0, 0.9);
+  width: 60%;
+  padding: 1em;
 }
 
-.erroTable h3,
-.erroTable p{
+.errorTable h3,
+.errorTable p{
   margin: 1px;
 }
 
 
-.erroRequisicao {
+.requestError {
     color: red;
     font-size: 14px;
     background-color: rgb(246, 196, 196);

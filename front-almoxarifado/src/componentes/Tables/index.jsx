@@ -1,34 +1,49 @@
 
-import { FormularioPost } from '../Formulario'
-import {useGet} from '../../hooks/UseGet'
-import './tabelas.css'
+import {PostForm } from '../PostForm'
+import {useGet} from '../../hooks/useGet'
+import './tables.css'
+
+export function Tables(){
+
+    const { Deposit,Materials,Movement,    
+            isLoadingDeposit,isLoadingMaterials,isLoadingMovement,
+            errorDeposit,errorMaterials,errorMovement, 
+            refetchDeposit,refetchMaterials, refetchMovement} =  useGet();
 
 
-export function Tabelas(){
+    const isLoading =  isLoadingDeposit|| isLoadingMaterials || isLoadingMovement;
+    const error = errorDeposit || errorMaterials || errorMovement;
 
-    const { dadosDeposito,dadosMaterial,dadosMovi,    
-            isLoadingDeposito,isLoadingMaterial,isLoadingMovi,
-            errorDeposito,errorMaterial,errorMovi, Atualizar} =  useGet();
+    function refresh() {
+    refetchDeposit();
+    refetchMaterials();
+    refetchMovement();
+    }
+    
             
         return (
             <>
-                <section>
-                    <h2>Tabela Deposito</h2>
 
-                    {isLoadingDeposito && <p className='loading'>Carregando tabela Deposito...</p>}
+               {isLoading && <h1 className='loading'>Carregando tabelas ...</h1>}
 
-                    {errorDeposito && (
-                     <div className='erroTable'>
-                            <h3>Não foi possível carregar os depósitos.</h3>
+               
+                    {error && (
+                     <div className='errorTable'>
+                            <h3>Não foi possível carregar as tabelas.</h3>
                             <p>Verifique sua conexão com o servidor e tente novamente.</p>
-                            <p className="erroRequisicao">Erro na requisição</p>
-                            <button type="submit" className="btn" onClick={Atualizar}>Atualizar</button>
+                            <p className="requestError">Erro na requisição</p>
+                            <button type="submit" className="btn" onClick={refresh}>Atualizar</button>
          
                      </div>
                     )}
+
+                <section>
+        
                 
                 
-                   {!isLoadingDeposito && !errorDeposito && (
+                   {!isLoading && !error && (
+                    <>
+                     <h2>Tabela Deposito</h2>
                     <table className='Tabela-deposito'>
                         <tbody>
                             <tr>
@@ -38,7 +53,7 @@ export function Tabelas(){
                         </tbody>
 
                         <tbody>
-                            {dadosDeposito.map((obj) => (
+                            {Deposit.map((obj) => (
                                 <tr key={obj.codDeposito}>
                                     <td className='td-dados'>{obj.nome}</td>
                                     <td className='td-dados'>{obj.codDeposito}</td>
@@ -47,25 +62,14 @@ export function Tabelas(){
 
                         </tbody>
                     </table>
+                    </>
                    )}
                 </section>
 
                 <section>
-                    <h2>Tabela Material</h2>
-
-                {isLoadingMaterial && <p className='loading'>Carregando tabela materiais...</p>}
-
-                   {errorMaterial && (
-                     <div className='erroTable'>
-                            <h3>Não foi possível carregar os materiais.</h3>
-                            <p>Verifique sua conexão com o servidor e tente novamente.</p>
-                            <p className="erroRequisicao">Erro na requisição</p>
-                            <button type="submit" className="btn" onClick={Atualizar}>Atualizar</button> 
-                     </div>
-                    )}
-
-                
-               {!isLoadingMaterial && !errorMaterial && (
+                 {!isLoading && !error && (
+                <> 
+                   <h2>Tabela Material</h2>
 
                     <table className='Tabela-material'>
                         <tbody>
@@ -78,7 +82,7 @@ export function Tabelas(){
                         </tbody>
                         <tbody>
 
-                            {dadosMaterial.map((obj) => (
+                            {Materials.map((obj) => (
                                 <tr key={obj.codMaterial}>
                                     <td className='td-dados'>{obj.nomeMaterial}</td>
                                     <td className='td-dados'>{obj.codMaterial}</td>
@@ -88,25 +92,15 @@ export function Tabelas(){
 
                         </tbody>
                     </table>
+                 </>
                )}
                 </section>
 
                 <section>
-                    <h2>Movimentaçoes</h2>
 
-                 {isLoadingMovi && <p className='loading'>Carregando tabela de movimentações...</p>}
-
-                 {errorMovi && (
-                     <div className='erroTable'>
-                            <h3>Não foi possível carregar as movimentações.</h3>
-                            <p>Verifique sua conexão com o servidor e tente novamente.</p>
-                            <p className="erroRequisicao">Erro na requisição</p>
-                            <button type="submit" className="btn" onClick={Atualizar}>Atualizar</button> 
-                     </div>
-                    )}
-
-
-               {!isLoadingMovi && !errorMovi && (
+               {!isLoading && !error && (
+                <> 
+                 <h2>Movimentaçoes</h2>
                     <table className='Tabela-movimentacoes'>
                         <tbody>
                             <tr>
@@ -119,10 +113,10 @@ export function Tabelas(){
                                 <th className='th-principal'>Estoque</th>
                             </tr>
                         </tbody>
-                        <tbody>
-                             
 
-                            {dadosMovi.map((obj) => (
+                        <tbody>
+
+                            {Movement.map((obj) => (
                                 <tr key={obj.idMovimentacao}>
                                     <td className='td-dados'>{obj.idMovimentacao}</td>
                                     <td className='td-dados'>{obj.estoque.material.codMaterial}</td>
@@ -136,11 +130,11 @@ export function Tabelas(){
 
                         </tbody>
                     </table>
+                </>
                )}
-                    <FormularioPost></FormularioPost>
+                    <PostForm/>
                 </section>
             </>
         )
                
-
 }

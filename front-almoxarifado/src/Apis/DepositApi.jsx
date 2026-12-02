@@ -1,12 +1,12 @@
-export async function DadosEstoque() {
+export async function  getDeposit() {
     try {
-        const resposta = await fetch("http://localhost:8080/deposito");
+        const response = await fetch("http://localhost:8080/deposito");
 
-        if (!resposta.ok) {
+        if (!response.ok) {
             throw new Error("Erro ao buscar depósitos");
         }
 
-        return await resposta.json();
+        return await response.json();
 
     } catch (erro) {
         console.error("Ocorreu um erro:", erro.message);

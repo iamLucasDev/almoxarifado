@@ -1,14 +1,14 @@
 
 
-   export async function DadosMovimentacao() {
+   export async function getMovements() {
        
         try{
-           const resposta =   await fetch ('http://localhost:8080/movimentacoes')
+           const response =   await fetch ('http://localhost:8080/movimentacoes')
 
-         if (resposta.ok === false) {
+         if (response.ok === false) {
          throw new Error("Erro ao buscar a movimentação");
          }
-          return await resposta.json();
+          return await response.json();
       
         }catch(erro){
           console.log("Ocorreu um erro:", erro.message);
