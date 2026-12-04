@@ -1,24 +1,43 @@
 import {usePost} from '../../hooks/usePost'
-import { useGet } from '../../hooks/useGet';
+import { useGet } from '../../hooks/UseGet';  
+import { useMovementContext } from '../../hooks/useMovementContext'
 import './form.css'
 
 
 export function PostForm() {
 
-const {setMaterial,material,setDeposito,deposito,setQtd,qtd,setTipo,tipo,setdate,date,mutation} = usePost();
+const {mutation} = usePost();
+const {setMaterial,material,setDeposit,deposit,setQuantity,quantity,setType,type,setDate,date} = useMovementContext();
 
 const { isLoadingDeposit,isLoadingMaterials, isLoadingMovement, errorDeposit,errorMaterials, errorMovement} = useGet();
 
+const isLoading =  isLoadingDeposit || isLoadingMaterials || isLoadingMovement;
+
+const error =  errorDeposit || errorMaterials || errorMovement;
+
+  const movementData = {
+
+    "qtdMovimentacao": quantity,
+    "dataHora": date,
+    "tipoMovimentacao": type,
+    "estoque": {
+      "estoqueId": {
+        "codMaterial": material,
+        "codDeposito": deposit
+      }
+    }
+  }
+
 function Enviar(e){
     e.preventDefault();
-    mutation.mutate()
+    mutation.mutate(movementData)
 }
   
   return (
     <div>
-      <form onSubmit={Enviar} method='post' className='form-movimentacao'>
+      <form onSubmit={Enviar} method='post' className='form-Movement'>
         <h3>Formulário movimentacões</h3>
-        <fieldset className='filedset-movi'>
+        <fieldset className='filedset-movement'>
           <label>Código material</label>
           <select id="idMaterial" name="idMaterial" value={material} onChange={(evento) => setMaterial(evento.target.value)}>
             <option value="" disabled>Escolha uma opção</option>
@@ -30,7 +49,7 @@ function Enviar(e){
           </select>
 
           <label>Código estoque</label>
-          <select id="idDeposito" name="idDeposito" value={deposito} onChange={(evento) => setDeposito(evento.target.value)}>
+          <select id="idDeposit" name="idDeposit" value={deposit} onChange={(evento) => setDeposit(evento.target.value)}>
             <option value="" disabled>Escolha uma opção</option>
             <option value="D-01">D-01</option>
             <option value="D-02">D-02</option>
@@ -38,24 +57,24 @@ function Enviar(e){
           </select>
 
           <label>Tipo de Movimentação</label>
-          <select id="idTipo" name="idTipo" value={tipo} onChange={(evento) => setTipo(evento.target.value)}>
+          <select id="idType" name="idType" value={type} onChange={(evento) => setType(evento.target.value)}>
             <option value="" disabled>Escolha uma opção</option>
-            <option value="Entrada" className='entrada'>Entrada</option>
-            <option value="Saida" className='saida'>Saida</option>
+            <option value="ENTRADA" className='Prohibited'>Entrada</option>
+            <option value="SAIDA" className='exit'>Saida</option>
           </select>
 
           <label>Quantidade:</label>
-          <input type="number" name="qtd" id="qtd" placeholder='quantidade de movimentação' value={qtd} onChange={(evento) => setQtd(evento.target.value)} />
+          <input type="number" name="quantity" id="quantity" placeholder='quantidade de movimentação' value={quantity} onChange={(evento) => setQuantity(evento.target.value)} />
 
           <label>Data e hora da Movimentação</label>
           <input type='datetime-local'
-            name="dataHora" id="dataHora" value={date} onChange={(evento) => setdate(evento.target.value)} />
+            name="date" id="date" value={date} onChange={(evento) => setDate(evento.target.value)} />
          
-          {isLoadingDeposit && isLoadingMaterials && isLoadingMovement &&  <button type="submit" className="btn-aguarde" disabled>Aguarde...</button>}
+          {isLoading && <button type="submit" className="btn-wait" disabled>Aguarde...</button>}
           
-          {!errorDeposit &&  !errorMaterials && !errorMovement && !isLoadingDeposit && <button type="submit" className="btn">Registrar</button>}
+          {!error && !isLoading && <button type="submit" className="btn">Registrar</button>}
 
-          {errorDeposit  &&  errorMaterials && errorMovement &&  <button type="submit" className="btn-erro" disabled>Cadastro indisponível</button>}
+          {error && <button type="submit" className="btn-error" disabled>Cadastro indisponível</button>}
 
         </fieldset>
 

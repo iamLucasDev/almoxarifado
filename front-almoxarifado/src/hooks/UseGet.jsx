@@ -1,5 +1,5 @@
 import { getDeposit } from '../Apis/DepositApi'
-import {getMaterials } from '../Apis/MaterialApi'
+import {getMaterials} from '../Apis/getMaterials'
 import { getMovements } from '../Apis/MovementApi'
 import {useQuery} from '@tanstack/react-query'
 

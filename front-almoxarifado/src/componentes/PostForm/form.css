@@ -1,4 +1,4 @@
-.form-movimentacao{
+.form-Movement{
     width: 500px;
     padding-bottom: 1em;
       /* border-radius: 2px;
@@ -9,7 +9,7 @@
     border-radius: 8px;
 }
 
-.filedset-movi{
+.filedset-movement{
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -26,12 +26,12 @@ h3{
     color: black;
 }
 
-.form-movimentacao label{
+.form-Movement label{
     color: #ccc;
 }
 
 
-.form-movimentacao input{
+.form-Movement input{
     width: 190px;
 }
 
@@ -49,22 +49,22 @@ h3{
     background-color: blue;
 }
 
-.entrada{
+.Prohibited{
     color: green;
 }
 
-.saida{
+.exit{
     color: red;
 }
 
-.btn-aguarde{
+.btn-wait{
     color: #ffff;
     background-color: red;
     border-radius: 5px;
     padding: 10px;
 }
 
-.btn-erro{
+.btn-error{
     color: red;
     background-color: #ffff;
     border: none;

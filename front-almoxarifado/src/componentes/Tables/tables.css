@@ -1,4 +1,4 @@
-.Tabela-deposito,tr{
+.Table,tr{
   border: 2px solid #ddd;
   padding: 8px;
   text-align: center;
@@ -9,28 +9,31 @@ table{
   box-shadow: 2px 2px 2px 2px  rgba(0, 0, 0, 0.3);
   border: rgba(0, 0, 0, 0.9); 
   width: 500px;
- background-color:rgba(40, 40, 112, 0.985) ;
+ background-color:rgb(15, 15, 68) ;
   border-collapse: collapse;
 }
    
 tr:hover {
-  background-color: rgba(115, 115, 172, 0.985); 
+  background-color: rgba(51, 51, 85, 0.985); 
+}
+
+h2{
+  color: rgb(4, 4, 75);
 }
 
 
-
-.Tabela-movimentacoes{
+.Table-movement{
     width: 800px;
 }
 
-.th-principal{
-    background-color:#1e293b;
+.table-header{
+    background-color:#373f4e;
   padding: 10px 16px;
   color: #ffffff;
    border: 2px solid white;
 }
 
-.td-dados{
+.table-cell{
   color: #ffff;
   padding: 3px;
  border: 2px solid white;
@@ -44,10 +47,7 @@ tr:hover {
   align-items: center;
   padding: 3px;
   border-radius: 2px;
-  border: 2px solid red;
   box-shadow: 1px 1px 1px 2px rgba(0, 0, 0, 0.9);
-  width: 60%;
-  padding: 1em;
 }
 
 .errorTable h3,
@@ -57,19 +57,20 @@ tr:hover {
 
 
 .requestError {
-    color: red;
     font-size: 14px;
-    background-color: rgb(246, 196, 196);
-    width: 120px;
-    padding: 2px;
+    background-color: #ccc;
+     width: 120px;
     font-weight: bold;
+    color: red;
+    background-color: rgb(233, 182, 182);
+    padding: .55em .35em;
+    margin: 3px;
 }
 
 .loading{
   color: #6d9ae1;
 }
 
-.td-dados-tipo{
-     background-color:#1e293b;
+.movement-type{
   font-weight: bold;
 }
