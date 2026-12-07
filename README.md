@@ -32,6 +32,8 @@ Controlar materiais, depósitos, quantidades em estoque e movimentações de ent
 - HTML
 - CSS
 - Vite
+- TanStack Query
+- Context API
 
 ## Funcionalidades
 
@@ -41,7 +43,10 @@ Controlar materiais, depósitos, quantidades em estoque e movimentações de ent
 - Registro de movimentações por meio de formulário.
 - Integração do front-end com a API REST.
 - Validação de saídas para evitar estoque negativo no back-end.
-- As funcionalidades listadas devem corresponder ao que já está implementado no projeto.
+- Formulário com materiais e depoósitos carregados da API
+- Tabelas com estados de carregamento, erro e botão de atualizar
+- Atualização automatomática da lista após registrar uma movimentação
+
 
 ## Modelo de dados
 
@@ -69,7 +74,7 @@ A tabela `estoque` resolve o relacionamento muitos para muitos entre materiais e
 5. Verifique o console para confirmar que a aplicação iniciou sem erros.
 6. Os scripts schema.sql e data.sql, localizados em src/main/resources, definem a estrutura do banco de dados e os dados iniciais.
 
-## 2. Front-end
+## 2. Front-end-almoxarifado
 
 1. Instale o Node.js.
 
@@ -100,10 +105,11 @@ almoxarifado/
 - │   ├── package.json
 - │   └── index.html
 - ├── docs/                        # Documentação e imagens
-- │   ├── modelo-dados.png
-- │   ├── sistema-almoxarifado.png
-- │   └── formulario-movimentacoes.png
-- ├── evidencias/                  # Evidências dos testes da API
+- │   ├── modelo-dados
+- │   ├── Movimentações
+- │   └── home 
+- └── refetch.
+- ├── evidencias/  # Evidências dos testes da API
 - ├── pom.xml
 - └── README.md
 

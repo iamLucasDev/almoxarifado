@@ -9,7 +9,7 @@ export function PostForm() {
 const {mutation} = usePost();
 const {setMaterial,material,setDeposit,deposit,setQuantity,quantity,setType,type,setDate,date} = useMovementContext();
 
-const { isLoadingDeposit,isLoadingMaterials, isLoadingMovement, errorDeposit,errorMaterials, errorMovement} = useGet();
+const { isLoadingDeposit,isLoadingMaterials, isLoadingMovement, errorDeposit,errorMaterials, errorMovement,Deposit,Materials} = useGet();
 
 const isLoading =  isLoadingDeposit || isLoadingMaterials || isLoadingMovement;
 
@@ -28,32 +28,43 @@ const error =  errorDeposit || errorMaterials || errorMovement;
     }
   }
 
-function Enviar(e){
+  function resetForm(){
+    setMaterial('');
+    setDeposit('');
+    setDate('');
+    setQuantity('');
+    setType('');
+  }
+
+function Send(e){
     e.preventDefault();
-    mutation.mutate(movementData)
-}
+    mutation.mutate(movementData,{onSuccess:resetForm})
+  }
   
   return (
     <div>
-      <form onSubmit={Enviar} method='post' className='form-Movement'>
+      <form onSubmit={Send} method='post' className='form-Movement'>
         <h3>Formulário movimentacões</h3>
         <fieldset className='filedset-movement'>
           <label>Código material</label>
           <select id="idMaterial" name="idMaterial" value={material} onChange={(evento) => setMaterial(evento.target.value)}>
             <option value="" disabled>Escolha uma opção</option>
-            <option value="M-100">M-100</option>
-            <option value="M-101">M-101</option>
-            <option value="M-102">M-102</option>
-            <option value="M-103">M-103</option>
-            <option value="M-104">M-104</option>
+           {Materials.map((m)=>(
+              <option key={m.codMaterial} value={m.codMaterial}>
+                {m.codMaterial} - {m.nomeMaterial}
+              </option>
+            ))}
           </select>
 
           <label>Código estoque</label>
           <select id="idDeposit" name="idDeposit" value={deposit} onChange={(evento) => setDeposit(evento.target.value)}>
             <option value="" disabled>Escolha uma opção</option>
-            <option value="D-01">D-01</option>
-            <option value="D-02">D-02</option>
-            <option value="D-03">D-03</option>
+              {Deposit.map((d)=>(
+              <option key={d.codDeposito} value={d.codDeposito}>
+                {d.codDeposito} - {d.nome}
+              </option>
+            ))}
+            
           </select>
 
           <label>Tipo de Movimentação</label>
@@ -69,13 +80,13 @@ function Enviar(e){
           <label>Data e hora da Movimentação</label>
           <input type='datetime-local'
             name="date" id="date" value={date} onChange={(evento) => setDate(evento.target.value)} />
-         
-          {isLoading && <button type="submit" className="btn-wait" disabled>Aguarde...</button>}
-          
+
+          {/* {isLoading && <button type="submit" className="btn-wait" disabled>Aguarde...</button>}
+           */}
+           
           {!error && !isLoading && <button type="submit" className="btn">Registrar</button>}
 
           {error && <button type="submit" className="btn-error" disabled>Cadastro indisponível</button>}
-
         </fieldset>
 
       </form>

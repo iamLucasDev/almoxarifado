@@ -1,6 +1,6 @@
 
 import './App.css'
-import {Tables} from './componentes/Tables'
+import {Tables} from './components/Tables'
 import {MovementProvider} from './context/MovementContext'
 
 function App() {

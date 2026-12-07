@@ -6,7 +6,7 @@ export const useMovementContext = ()=>{
     const context = useContext(MovementContext);
 
     if(!context){
-        console.log("Contexto não encontrado");
+      throw new Error("Contexto não encontrado");
     }
 
     return context;
