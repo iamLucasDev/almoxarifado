@@ -81,12 +81,11 @@ function Send(e){
           <input type='datetime-local'
             name="date" id="date" value={date} onChange={(evento) => setDate(evento.target.value)} />
 
-          {/* {isLoading && <button type="submit" className="btn-wait" disabled>Aguarde...</button>}
-           */}
+          {isLoading && <button type="submit" className="btn-wait" disabled>Aguarde...</button>}
            
           {!error && !isLoading && <button type="submit" className="btn">Registrar</button>}
 
-          {error && <button type="submit" className="btn-error" disabled>Cadastro indisponível</button>}
+          {error && !isLoading && <button type="submit" className="btn-error" disabled>Cadastro indisponível</button>}
         </fieldset>
 
       </form>
