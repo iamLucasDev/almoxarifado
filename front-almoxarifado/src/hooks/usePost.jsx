@@ -18,14 +18,15 @@ export function usePost(){
     );
 
     if (!response.ok) {
-      throw new Error('Erro ao cadastrar movimentação');
+    const errorData = await response.json();
+   throw new Error(errorData.message);
     }
 
     return response.json();
   }
 
   const queryClient = useQueryClient();
-
+ 
   const mutation = useMutation({
     mutationFn: createMovement,
 
@@ -34,12 +35,10 @@ export function usePost(){
         queryKey: ['movements']
       });
     },
-        onError: () => {
-      alert( "Erro ao realizar movimentação.");
+        onError: (error) => {
+        alert(error.message);
     }
   })
-
-
 
    return {mutation}
 }
