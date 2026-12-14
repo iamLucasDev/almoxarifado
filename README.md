@@ -43,9 +43,9 @@ Controlar materiais, depósitos, quantidades em estoque e movimentações de ent
 - Registro de movimentações por meio de formulário.
 - Integração do front-end com a API REST.
 - Validação de saídas para evitar estoque negativo no back-end.
-- Formulário com materiais e depoósitos carregados da API
+- Formulário com materiais e depósitos carregados da API
 - Tabelas com estados de carregamento, erro e botão de atualizar
-- Atualização automatomática da lista após registrar uma movimentação
+- Atualização automatica da lista após registrar uma movimentação
 
 
 ## Modelo de dados
@@ -90,7 +90,6 @@ Acesse o endereço local exibido pelo Vite no terminal.
 Verifique se o back-end está em execução e se a URL da API está configurada corretamente no front-end.
 
 ## Estrutura do projeto
-## Estrutura do projeto
 
 ```text
 almoxarifado/
@@ -115,7 +114,7 @@ almoxarifado/
 │   ├── modelo-dados.png
 │   ├── Movimentações.png
 │   ├── home.png
-│   └── refetch.png
+│   └── refetch..png
 ├── evidencias/                   # Evidências dos testes da API
 ├── pom.xml
 └── README.md
