@@ -90,33 +90,36 @@ Acesse o endereço local exibido pelo Vite no terminal.
 Verifique se o back-end está em execução e se a URL da API está configurada corretamente no front-end.
 
 ## Estrutura do projeto
+## Estrutura do projeto
 
+```text
 almoxarifado/
-│
 ├── src/                          # Back-end Java
-│   └── main/
-│       ├── java/
-│       └── resources/
-│           ├── application.properties
-│           ├── schema.sql
-│           └── data.sql
-│
-├── frontend/                     # Front-end React
+│   ├── main/
+│   │   ├── java/
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       ├── schema.sql
+│   │       └── data.sql
+│   └── test/                     # Testes do back-end
+├── front-almoxarifado/           # Front-end React
 │   ├── src/
+│   │   ├── Apis/
+│   │   ├── components/
+│   │   ├── context/
+│   │   └── hooks/
 │   ├── public/
 │   ├── package.json
 │   └── index.html
-│
 ├── docs/                         # Documentação e imagens
-│   ├── modelo-dados/
-│   ├── Movimentações/
-│   ├── home/
-│   └── refetch/
-│
+│   ├── modelo-dados.png
+│   ├── Movimentações.png
+│   ├── home.png
+│   └── refetch.png
 ├── evidencias/                   # Evidências dos testes da API
-│
 ├── pom.xml
 └── README.md
+```
 
 ## API REST
 
