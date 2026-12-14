@@ -92,24 +92,29 @@ Verifique se o back-end está em execução e se a URL da API está configurada 
 ## Estrutura do projeto
 
 almoxarifado/
-## ├── src/                         # Back-end Java
-- │   └── main/
-- │       ├── java/
-- │       └── resources/
-- │           ├── application.properties
-- │           ├── schema.sql
-- │           └── data.sql
-## ├── frontend/                    # Front-end React
-│ ├── src/
-│ ├── public/
-│ ├── package.json
-│ └── index.html
-├── docs/ # Documentação e imagens
-│    ├── modelo-dados/
-     ├── Movimentações/
-     ├── home/
-     └── refetch/
-├── evidencias/ # Evidências dos testes da API
+│
+├── src/                          # Back-end Java
+│   └── main/
+│       ├── java/
+│       └── resources/
+│           ├── application.properties
+│           ├── schema.sql
+│           └── data.sql
+│
+├── frontend/                     # Front-end React
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── index.html
+│
+├── docs/                         # Documentação e imagens
+│   ├── modelo-dados/
+│   ├── Movimentações/
+│   ├── home/
+│   └── refetch/
+│
+├── evidencias/                   # Evidências dos testes da API
+│
 ├── pom.xml
 └── README.md
 
