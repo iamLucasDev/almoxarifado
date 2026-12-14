@@ -83,7 +83,7 @@ function Send(e){
 
           {isLoading && <button type="submit" className="btn-wait" disabled>Aguarde...</button>}
            
-          {!error && !isLoading && <button type="submit" className="btn">Registrar</button>}
+          {!error && !isLoading && <button type="submit" className="btn" disabled={mutation.isPending}> {mutation.isPending ? 'Registrando...' : 'Registrar'}</button>}
 
           {error && !isLoading && <button type="submit" className="btn-error" disabled>Cadastro indisponível</button>}
         </fieldset>

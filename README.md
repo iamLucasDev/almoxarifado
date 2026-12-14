@@ -100,18 +100,18 @@ almoxarifado/
 - │           ├── schema.sql
 - │           └── data.sql
 ## ├── frontend/                    # Front-end React
-- │   ├── src/
-- │   ├── public/
-- │   ├── package.json
-- │   └── index.html
-- ├── docs/                        # Documentação e imagens
-- │   ├── modelo-dados
-- │   ├── Movimentações
-- │   └── home 
-- └── refetch.
-- ├── evidencias/  # Evidências dos testes da API
-- ├── pom.xml
-- └── README.md
+│ ├── src/
+│ ├── public/
+│ ├── package.json
+│ └── index.html
+├── docs/ # Documentação e imagens
+│    ├── modelo-dados/
+     ├── Movimentações/
+     ├── home/
+     └── refetch/
+├── evidencias/ # Evidências dos testes da API
+├── pom.xml
+└── README.md
 
 ## API REST
 
