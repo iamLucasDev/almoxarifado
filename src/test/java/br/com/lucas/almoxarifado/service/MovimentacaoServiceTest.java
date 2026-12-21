@@ -55,7 +55,8 @@ class MovimentacaoServiceTest {
 
         // Assert
         assertEquals(15, estoque.getQtdEstoque());
-        verify(estoqueRepository).findById(id);
+        verify(estoqueRepository).save(estoque);
+        verify(movimentacaoRepository).save(movimentacao);
 
     }
 
@@ -83,7 +84,9 @@ class MovimentacaoServiceTest {
 
         // Assert
         assertEquals(5, estoque.getQtdEstoque());
-        verify(estoqueRepository).findById(id);
+        verify(estoqueRepository).save(estoque);
+        verify(movimentacaoRepository).save(movimentacao);
+
 
     }
 
