@@ -25,6 +25,7 @@ Controlar materiais, depósitos, quantidades em estoque e movimentações de ent
 - SQL
 - H2 Database
 - Maven
+- JUnit 5 e Mockito.
 
 ## Front-end
 - React
@@ -46,6 +47,7 @@ Controlar materiais, depósitos, quantidades em estoque e movimentações de ent
 - Formulário com materiais e depósitos carregados da API
 - Tabelas com estados de carregamento, erro e botão de atualizar
 - Atualização automatica da lista após registrar uma movimentação
+- testes unitários
 
 
 ## Modelo de dados
@@ -192,6 +194,7 @@ O projeto conta com tratamento de estados de carregamento e erro nas requisiçõ
 - Integração entre front-end e back-end.
 - Componentes e gerenciamento de estado com React.
 - Comunicação cliente-servidor utilizando Socket, TCP e HTTP.
+- testes unitários com JUnit 5 e Mockito.
 
 ## Status do projeto
 
