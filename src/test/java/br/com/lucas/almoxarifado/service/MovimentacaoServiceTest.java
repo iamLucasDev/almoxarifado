@@ -116,6 +116,32 @@ class MovimentacaoServiceTest {
 
     }
 
+    @Test
+    @DisplayName("Lançar erro quando estoque for inexistente")
+    void lancarErroQuandoEstoqueForInexistente(){
+
+        //arrange
+        EstoqueId id = new EstoqueId("M-100", "D-01");
+
+        Estoque estoque = new Estoque();
+        estoque.setEstoqueId(id);
+        estoque.setQtdEstoque(0);
+
+        Movimentacao movimentacao = new Movimentacao();
+        movimentacao.setEstoque(estoque);
+        movimentacao.setTipoMovimentacao("ENTRADA");
+        movimentacao.setQtdMovimentacao(6);
+        when(estoqueRepository.findById(id)).thenReturn(Optional.empty());
+
+
+        // Assert +   Act
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () ->  movimentacaoService.registrarMovimentacao(movimentacao));
+        assertEquals("Estoque não encontrado para o material e depósito informados.", e.getMessage());
+        verify(estoqueRepository, never()).save(any());
+        verify(movimentacaoRepository, never()).save(any());
+
+    }
+
 
 
 }
