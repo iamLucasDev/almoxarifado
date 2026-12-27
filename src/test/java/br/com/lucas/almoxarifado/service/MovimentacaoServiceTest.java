@@ -19,6 +19,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 
 @ExtendWith(MockitoExtension.class)
 class MovimentacaoServiceTest {
@@ -32,22 +33,32 @@ class MovimentacaoServiceTest {
     private MovimentacaoService movimentacaoService;
 
 
+    private static final EstoqueId ID = new EstoqueId("M-100", "D-01");
+
+    private Estoque criarEstoque(int saldo) {
+        Estoque estoque = new Estoque();
+        estoque.setEstoqueId(ID);
+        estoque.setQtdEstoque(saldo);
+        return estoque;
+    }
+
+    private Movimentacao criarMovimentacao(Estoque estoque, String tipo, int quantidade) {
+        Movimentacao movimentacao = new Movimentacao();
+        movimentacao.setEstoque(estoque);
+        movimentacao.setTipoMovimentacao(tipo);
+        movimentacao.setQtdMovimentacao(quantidade);
+        return movimentacao;
+    }
+
+
     @Test
     @DisplayName("Deve aumentar o saldo e salvar movimentação")
     void deveAumentarSaldoSalvarMovimentacao(){
 
         //arrange
-        EstoqueId id = new EstoqueId("M-100", "D-01");
-
-        Estoque estoque = new Estoque();
-        estoque.setEstoqueId(id);
-        estoque.setQtdEstoque(10);
-
-        Movimentacao movimentacao = new Movimentacao();
-        movimentacao.setEstoque(estoque);
-        movimentacao.setTipoMovimentacao("ENTRADA");
-        movimentacao.setQtdMovimentacao(5);
-        when(estoqueRepository.findById(id)).thenReturn(Optional.of(estoque));
+        Estoque estoque = criarEstoque(10);
+        Movimentacao movimentacao = criarMovimentacao(estoque,"ENTRADA",5);
+        when(estoqueRepository.findById(ID)).thenReturn(Optional.of(estoque));
 
         // Act
         movimentacaoService.registrarMovimentacao(movimentacao);
@@ -66,24 +77,16 @@ class MovimentacaoServiceTest {
 
 
         //arrange
-        EstoqueId id = new EstoqueId("M-100", "D-01");
-
-        Estoque estoque = new Estoque();
-        estoque.setEstoqueId(id);
-        estoque.setQtdEstoque(10);
-
-        Movimentacao movimentacao = new Movimentacao();
-        movimentacao.setEstoque(estoque);
-        movimentacao.setTipoMovimentacao("SAIDA");
-        movimentacao.setQtdMovimentacao(5);
-        when(estoqueRepository.findById(id)).thenReturn(Optional.of(estoque));
+        Estoque estoque = criarEstoque(20);
+        Movimentacao movimentacao = criarMovimentacao(estoque,"SAIDA",5);
+        when(estoqueRepository.findById(ID)).thenReturn(Optional.of(estoque));
 
         // Act
         movimentacaoService.registrarMovimentacao(movimentacao);
 
 
         // Assert
-        assertEquals(5, estoque.getQtdEstoque());
+        assertEquals(15, estoque.getQtdEstoque());
         verify(estoqueRepository).save(estoque);
         verify(movimentacaoRepository).save(movimentacao);
 
@@ -95,17 +98,10 @@ class MovimentacaoServiceTest {
     void lancarErroQuandoSaidaMaiorQueSaldo() {
 
         //arrange
-        EstoqueId id = new EstoqueId("M-100", "D-01");
 
-        Estoque estoque = new Estoque();
-        estoque.setEstoqueId(id);
-        estoque.setQtdEstoque(10);
-
-        Movimentacao movimentacao = new Movimentacao();
-        movimentacao.setEstoque(estoque);
-        movimentacao.setTipoMovimentacao("Saida");
-        movimentacao.setQtdMovimentacao(16);
-        when(estoqueRepository.findById(id)).thenReturn(Optional.of(estoque));
+        Estoque estoque = criarEstoque(10);
+        Movimentacao movimentacao = criarMovimentacao(estoque,"SAIDA",16);
+        when(estoqueRepository.findById(ID)).thenReturn(Optional.of(estoque));
 
 
         // Assert +   Act
@@ -121,17 +117,10 @@ class MovimentacaoServiceTest {
     void lancarErroQuandoEstoqueForInexistente(){
 
         //arrange
-        EstoqueId id = new EstoqueId("M-100", "D-01");
 
-        Estoque estoque = new Estoque();
-        estoque.setEstoqueId(id);
-        estoque.setQtdEstoque(0);
-
-        Movimentacao movimentacao = new Movimentacao();
-        movimentacao.setEstoque(estoque);
-        movimentacao.setTipoMovimentacao("ENTRADA");
-        movimentacao.setQtdMovimentacao(6);
-        when(estoqueRepository.findById(id)).thenReturn(Optional.empty());
+        Estoque estoque = criarEstoque(0);
+        Movimentacao movimentacao = criarMovimentacao(estoque,"ENTRADA",6);
+        when(estoqueRepository.findById(ID)).thenReturn(Optional.empty());
 
 
         // Assert +   Act
@@ -148,16 +137,9 @@ class MovimentacaoServiceTest {
     void lancarErroQuandoAQuantidadeForInvalida(){
 
         //arrange
-        EstoqueId id = new EstoqueId("M-100", "D-01");
 
-        Estoque estoque = new Estoque();
-        estoque.setEstoqueId(id);
-        estoque.setQtdEstoque(0);
-
-        Movimentacao movimentacao = new Movimentacao();
-        movimentacao.setEstoque(estoque);
-        movimentacao.setTipoMovimentacao("ENTRADA");
-        movimentacao.setQtdMovimentacao(0);
+        Estoque estoque = criarEstoque(0);
+        Movimentacao movimentacao = criarMovimentacao(estoque,"SAIDA",-1);
 
 
         // Assert +   Act
@@ -174,19 +156,10 @@ class MovimentacaoServiceTest {
     void lancarErroQuandoOTipoForInvalido(){
 
         //arrange
-        EstoqueId id = new EstoqueId("M-100", "D-01");
 
-        Estoque estoque = new Estoque();
-        estoque.setEstoqueId(id);
-        estoque.setQtdEstoque(10);
-
-        Movimentacao movimentacao = new Movimentacao();
-        movimentacao.setEstoque(estoque);
-        movimentacao.setTipoMovimentacao("Eccc");
-        movimentacao.setQtdMovimentacao(10);
-        when(estoqueRepository.findById(id)).thenReturn(Optional.of(estoque));
-
-
+        Estoque estoque = criarEstoque(10);
+        Movimentacao movimentacao = criarMovimentacao(estoque,"INVALIDO",10);
+        when(estoqueRepository.findById(ID)).thenReturn(Optional.of(estoque));
 
         // Assert +   Act
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () ->  movimentacaoService.registrarMovimentacao(movimentacao));
