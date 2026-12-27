@@ -143,5 +143,61 @@ class MovimentacaoServiceTest {
     }
 
 
+    @Test
+    @DisplayName("Lançar erro quando a quantidade for invalida")
+    void lancarErroQuandoAQuantidadeForInvalida(){
+
+        //arrange
+        EstoqueId id = new EstoqueId("M-100", "D-01");
+
+        Estoque estoque = new Estoque();
+        estoque.setEstoqueId(id);
+        estoque.setQtdEstoque(0);
+
+        Movimentacao movimentacao = new Movimentacao();
+        movimentacao.setEstoque(estoque);
+        movimentacao.setTipoMovimentacao("ENTRADA");
+        movimentacao.setQtdMovimentacao(0);
+
+
+        // Assert +   Act
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () ->  movimentacaoService.registrarMovimentacao(movimentacao));
+        assertEquals("A quantidade da movimentação deve ser maior que zero.", e.getMessage());
+        verify(estoqueRepository, never()).save(any());
+        verify(movimentacaoRepository, never()).save(any());
+
+    }
+
+
+    @Test
+    @DisplayName("Lançar erro quando o tipo for invalido")
+    void lancarErroQuandoOTipoForInvalido(){
+
+        //arrange
+        EstoqueId id = new EstoqueId("M-100", "D-01");
+
+        Estoque estoque = new Estoque();
+        estoque.setEstoqueId(id);
+        estoque.setQtdEstoque(10);
+
+        Movimentacao movimentacao = new Movimentacao();
+        movimentacao.setEstoque(estoque);
+        movimentacao.setTipoMovimentacao("Eccc");
+        movimentacao.setQtdMovimentacao(10);
+        when(estoqueRepository.findById(id)).thenReturn(Optional.of(estoque));
+
+
+
+        // Assert +   Act
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () ->  movimentacaoService.registrarMovimentacao(movimentacao));
+        assertEquals("Tipo de Movimentação Invalida", e.getMessage());
+        verify(estoqueRepository, never()).save(any());
+        verify(movimentacaoRepository, never()).save(any());
+
+    }
+
+
+
+
 
 }
