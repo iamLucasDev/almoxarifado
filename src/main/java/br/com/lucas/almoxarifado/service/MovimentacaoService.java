@@ -4,6 +4,8 @@ package br.com.lucas.almoxarifado.service;
 import br.com.lucas.almoxarifado.entity.Estoque;
 import br.com.lucas.almoxarifado.entity.EstoqueId;
 import br.com.lucas.almoxarifado.entity.Movimentacao;
+import br.com.lucas.almoxarifado.exception.EstoqueNaoEncontradoException;
+import br.com.lucas.almoxarifado.exception.MovimentacaoInvalidaException;
 import br.com.lucas.almoxarifado.repository.EstoqueRepository;
 import br.com.lucas.almoxarifado.repository.MovimentacaoRepository;
 import jakarta.transaction.Transactional;
@@ -42,7 +44,7 @@ public class MovimentacaoService {
             EstoqueId estoqueId = movimentacao.getEstoque().getEstoqueId();
             Optional<Estoque> estoqueEncontrado = estoqueRepository.findById(estoqueId);
             if(estoqueEncontrado.isEmpty()) {
-                throw new IllegalArgumentException(
+                throw new EstoqueNaoEncontradoException(
                         "Estoque não encontrado para o material e depósito informados.");
             }
 
@@ -74,7 +76,7 @@ public class MovimentacaoService {
                             estoque.setQtdEstoque(saldoNovo);
                         }
                     } else {
-                        throw new IllegalArgumentException(
+                        throw new MovimentacaoInvalidaException(
                                 "Tipo de Movimentação Invalida");
                     }
                 }

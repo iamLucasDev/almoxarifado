@@ -4,6 +4,8 @@ package br.com.lucas.almoxarifado.service;
 import br.com.lucas.almoxarifado.entity.Estoque;
 import br.com.lucas.almoxarifado.entity.EstoqueId;
 import br.com.lucas.almoxarifado.entity.Movimentacao;
+import br.com.lucas.almoxarifado.exception.EstoqueNaoEncontradoException;
+import br.com.lucas.almoxarifado.exception.MovimentacaoInvalidaException;
 import br.com.lucas.almoxarifado.repository.EstoqueRepository;
 import br.com.lucas.almoxarifado.repository.MovimentacaoRepository;
 import org.junit.jupiter.api.DisplayName;
@@ -124,7 +126,7 @@ class MovimentacaoServiceTest {
 
 
         // Assert +   Act
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () ->  movimentacaoService.registrarMovimentacao(movimentacao));
+        EstoqueNaoEncontradoException e = assertThrows(EstoqueNaoEncontradoException.class, () ->  movimentacaoService.registrarMovimentacao(movimentacao));
         assertEquals("Estoque não encontrado para o material e depósito informados.", e.getMessage());
         verify(estoqueRepository, never()).save(any());
         verify(movimentacaoRepository, never()).save(any());
@@ -162,7 +164,7 @@ class MovimentacaoServiceTest {
         when(estoqueRepository.findById(ID)).thenReturn(Optional.of(estoque));
 
         // Assert +   Act
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () ->  movimentacaoService.registrarMovimentacao(movimentacao));
+        MovimentacaoInvalidaException e = assertThrows(MovimentacaoInvalidaException.class, () ->  movimentacaoService.registrarMovimentacao(movimentacao));
         assertEquals("Tipo de Movimentação Invalida", e.getMessage());
         verify(estoqueRepository, never()).save(any());
         verify(movimentacaoRepository, never()).save(any());
