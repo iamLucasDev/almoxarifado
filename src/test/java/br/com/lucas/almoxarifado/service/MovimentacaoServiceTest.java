@@ -145,7 +145,7 @@ class MovimentacaoServiceTest {
 
 
         // Assert +   Act
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () ->  movimentacaoService.registrarMovimentacao(movimentacao));
+        MovimentacaoInvalidaException e = assertThrows(MovimentacaoInvalidaException.class, () ->  movimentacaoService.registrarMovimentacao(movimentacao));
         assertEquals("A quantidade da movimentação deve ser maior que zero.", e.getMessage());
         verify(estoqueRepository, never()).save(any());
         verify(movimentacaoRepository, never()).save(any());

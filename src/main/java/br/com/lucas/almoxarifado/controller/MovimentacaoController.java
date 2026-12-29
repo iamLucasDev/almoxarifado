@@ -19,6 +19,7 @@ public class MovimentacaoController {
     @Autowired //usada para fazer a injeção automática de dependências
     private MovimentacaoService movimentacaoService;
 
+
     @PostMapping
     public ResponseEntity<Movimentacao> criarMovimentacao(@RequestBody  Movimentacao movimentacao){
         movimentacaoService.registrarMovimentacao(movimentacao);

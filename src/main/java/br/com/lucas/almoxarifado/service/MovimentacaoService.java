@@ -32,12 +32,12 @@ public class MovimentacaoService {
     public Movimentacao registrarMovimentacao (Movimentacao movimentacao) {
         if (movimentacao.getQtdMovimentacao() == null ||
                 movimentacao.getQtdMovimentacao() <= 0) {
-            throw new IllegalArgumentException(
+            throw new MovimentacaoInvalidaException(
                     "A quantidade da movimentação deve ser maior que zero."
             );
         }else{
             if(movimentacao.getEstoque() == null || movimentacao.getEstoque().getEstoqueId() == null){
-                throw new IllegalArgumentException(
+                throw new MovimentacaoInvalidaException(
                         "Estoque nulo."
                 );
             }
@@ -56,7 +56,7 @@ public class MovimentacaoService {
             }
 
                 if (movimentacao.getTipoMovimentacao() == null) {
-                    throw new IllegalArgumentException(
+                    throw new MovimentacaoInvalidaException(
                             "Tipo de entrada não informado");
                 } else {
 
